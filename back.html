@@ -1,0 +1,189 @@
+<script>if(void 0===window.Persistence){var e="github.com/SimonLammer/anki-persistence/",t="_default";if(window.Persistence_sessionStorage=function(){var i=!1;try{"object"==typeof window.sessionStorage&&(i=!0,this.clear=function(){for(var t=0;t<sessionStorage.length;t++){var i=sessionStorage.key(t);0==i.indexOf(e)&&(sessionStorage.removeItem(i),t--)}},this.setItem=function(i,n){void 0==n&&(n=i,i=t),sessionStorage.setItem(e+i,JSON.stringify(n))},this.getItem=function(i){return void 0==i&&(i=t),JSON.parse(sessionStorage.getItem(e+i))},this.removeItem=function(i){void 0==i&&(i=t),sessionStorage.removeItem(e+i)},this.getAllKeys=function(){for(var t=[],i=Object.keys(sessionStorage),n=0;n<i.length;n++){var s=i[n];0==s.indexOf(e)&&t.push(s.substring(e.length,s.length))}return t.sort()})}catch(n){}this.isAvailable=function(){return i}},window.Persistence_windowKey=function(i){var n=window[i],s=!1;"object"==typeof n&&(s=!0,this.clear=function(){n[e]={}},this.setItem=function(i,s){void 0==s&&(s=i,i=t),n[e][i]=s},this.getItem=function(i){return void 0==i&&(i=t),void 0==n[e][i]?null:n[e][i]},this.removeItem=function(i){void 0==i&&(i=t),delete n[e][i]},this.getAllKeys=function(){return Object.keys(n[e])},void 0==n[e]&&this.clear()),this.isAvailable=function(){return s}},window.Persistence=new Persistence_sessionStorage,Persistence.isAvailable()||(window.Persistence=new Persistence_windowKey("py")),!Persistence.isAvailable()){var i=window.location.toString().indexOf("title"),n=window.location.toString().indexOf("main",i);i>0&&n>0&&n-i<10&&(window.Persistence=new Persistence_windowKey("qt"))}}</script>
+
+<p>{{Question}}</p>
+
+{{#Back Extra}}
+<p>{{Back Extra}}</p>
+{{/Back Extra}}
+
+<div id="ans">
+    <table>
+        <tr>
+            <th>Your Choice</th>
+            <th>Correct Choice</th>
+        </tr>
+        <tr>
+            <td>
+                <div id="userChoice">
+                    {{#Option 1}}
+                    <p class="p_1 shuffle">
+                        <span class="option">{{Option 1}}</span>
+                    </p>
+                    {{/Option 1}}
+
+                    {{#Option 2}}
+                    <p class="p_2 shuffle">
+                        <span class="option">{{Option 2}}</span>
+                    </p>
+                    {{/Option 2}}
+
+                    {{#Option 3}}
+                    <p class="p_3 shuffle">
+                        <span class="option">{{Option 3}}</span>
+                    </p>
+                    {{/Option 3}}
+
+                    {{#Option 4}}
+                    <p class="p_4 shuffle">
+                        <span class="option">{{Option 4}}</span>
+                    </p>
+                    {{/Option 4}}
+
+                    {{#Option 5}}
+                    <p class="p_5 shuffle">
+                        <span class="option">{{Option 5}}</span>
+                    </p>
+                    {{/Option 5}}
+
+                    {{#Option 6}}
+                    <p class="p_6 shuffle">
+                        <span class="option">{{Option 6}}</span>
+                    </p>
+                    {{/Option 6}}
+
+                    {{#Option 7}}
+                    <p class="p_7 shuffle">
+                        <span class="option">{{Option 7}}</span>
+                    </p>
+                    {{/Option 7}}
+
+                    {{#Option 8}}
+                    <p class="p_8 shuffle">
+                        <span class="option">{{Option 8}}</span>
+                    </p>
+                    {{/Option 8}}
+
+                    {{#Option 9}}
+                    <p class="p_9 shuffle">
+                        <span class="option">{{Option 9}}</span>
+                    </p>
+                    {{/Option 9}}
+                </div>
+            </td>
+
+            <td>
+                <div id="correctChoice">
+                    {{#Option 1}}
+                    <p class="p_1 shuffle">
+                        <span class="option">{{Option 1}}</span>
+                    </p>
+                    {{/Option 1}}
+
+                    {{#Option 2}}
+                    <p class="p_2 shuffle">
+                        <span class="option">{{Option 2}}</span>
+                    </p>
+                    {{/Option 2}}
+
+                    {{#Option 3}}
+                    <p class="p_3 shuffle">
+                        <span class="option">{{Option 3}}</span>
+                    </p>
+                    {{/Option 3}}
+
+                    {{#Option 4}}
+                    <p class="p_4 shuffle">
+                        <span class="option">{{Option 4}}</span>
+                    </p>
+                    {{/Option 4}}
+
+                    {{#Option 5}}
+                    <p class="p_5 shuffle">
+                        <span class="option">{{Option 5}}</span>
+                    </p>
+                    {{/Option 5}}
+
+                    {{#Option 6}}
+                    <p class="p_6 shuffle">
+                        <span class="option">{{Option 6}}</span>
+                    </p>
+                    {{/Option 6}}
+
+                    {{#Option 7}}
+                    <p class="p_7 shuffle">
+                        <span class="option">{{Option 7}}</span>
+                    </p>
+                    {{/Option 7}}
+
+                    {{#Option 8}}
+                    <p class="p_8 shuffle">
+                        <span class="option">{{Option 8}}</span>
+                    </p>
+                    {{/Option 8}}
+
+                    {{#Option 9}}
+                    <p class="p_9 shuffle">
+                        <span class="option">{{Option 9}}</span>
+                    </p>
+                    {{/Option 9}}
+                </div>
+            </td>
+        </tr>
+    </table>
+</div>
+
+<span hidden id="answer">{{Answer Index}}</span>
+
+<script>
+const ansDiv = document.querySelector("#ans");
+const userChoiceDiv = document.querySelector("#userChoice");
+const correctChoiceDiv = document.querySelector("#correctChoice");
+const userChoice = document.querySelectorAll("#userChoice .shuffle");
+const correctChoice = document.querySelectorAll("#correctChoice .shuffle");
+
+// replace p elements in #ans with those in newOrder
+function userChoiceChangeListOrderTo(newOrder) {
+    userChoiceDiv.innerHTML = "";
+    newOrder.forEach(function (p) {
+        if (p) userChoiceDiv.appendChild(p);
+    });
+}
+
+function correctChoiceChangeListOrderTo(newOrder) {
+    correctChoiceDiv.innerHTML = "";
+    newOrder.forEach(function (p) {
+        if (p) correctChoiceDiv.appendChild(p);
+    });
+}
+
+if (Persistence.isAvailable()) {
+    let szOrder = Persistence.getItem("order");
+    if (szOrder !== null) {
+        var ps = [];
+
+        szOrder.split(",").forEach(function (index) {
+            ps.push(userChoice[parseInt(index)-1]);
+        });
+        userChoiceChangeListOrderTo(ps);
+
+        var as = [];
+        // normalize and split answer digits (remove commas/spaces)
+        var answerText = document.querySelector("#answer").textContent.replace(/,/g, "").replace(/\s/g, "");
+        answerText.split("").forEach(function (index) {
+            as.push(correctChoice[parseInt(index,10)-1]);
+        });
+        correctChoiceChangeListOrderTo(as);
+
+        if (szOrder.replace(/,/g, "") === answerText) {
+    // Select all elements with class 'option'
+    document.querySelectorAll(".option").forEach(option => {
+        option.style.color = "green";
+    });
+}
+    } else {
+        ansDiv.innerHTML = "<h2>Error: Persistence is available but order cannot be accessed</h2>";
+    }
+} else {
+    ansDiv.innerHTML = "<h2>Error: Persistence not available</h2>";
+}
+</script>
